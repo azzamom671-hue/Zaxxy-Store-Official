@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gbox / E-Sign — Rp 70.000, Stok Unlimited</title>
+<meta name="description" content="Beli Gbox / E-Sign untuk iPhone. Rp 70.000, stok unlimited, bayar otomatis dengan QRIS.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F3EE; --card:#FFFFFF; --ink:#101828; --muted:#5B6474; --line:#D8DBD3;
+  --cobalt:#2442F5; --cobalt-dark:#1A31C4; --ok:#0E9F5B; --warn:#B54708; --err:#C0262D;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:var(--head);font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.top a.wa{font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);padding:7px 14px;border-radius:99px}
+.top a.wa:hover{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:36px 0 72px}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.035em}
+.hero p.lead{margin-top:18px;font-size:18px;color:var(--muted);max-width:460px}
+.price-row{display:flex;align-items:baseline;gap:14px;margin-top:30px;flex-wrap:wrap}
+.price{font-family:var(--head);font-weight:800;font-size:46px;letter-spacing:-.03em}
+.stock{font-size:14px;font-weight:600;color:var(--ok);background:#E4F5EC;padding:4px 12px;border-radius:99px}
+.btn{display:inline-block;margin-top:22px;background:var(--cobalt);color:#fff;border:0;font:600 17px var(--body);padding:15px 30px;border-radius:12px;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--cobalt-dark)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.note{margin-top:12px;font-size:14px;color:var(--muted)}
+
+.shot{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:18px;box-shadow:8px 8px 0 var(--ink)}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;aspect-ratio:1/1;object-fit:contain;background:#EAECF3}
+.seal{position:absolute;right:-14px;top:-18px;background:var(--cobalt);color:#fff;font:800 13px var(--head);width:78px;height:78px;border-radius:50%;display:grid;place-items:center;text-align:center;line-height:1.15;transform:rotate(12deg);border:3px solid var(--paper);animation:stamp .5s .2s both cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{transform:rotate(40deg) scale(2.2);opacity:0}to{transform:rotate(12deg) scale(1);opacity:1}}
+
+/* sections */
+section{padding:56px 0;border-top:1.5px solid var(--line)}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(26px,4vw,36px);letter-spacing:-.03em;line-height:1.1;margin-bottom:28px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px}
+.feat h3{font-family:var(--head);font-size:18px;margin-bottom:6px}
+.feat p{color:var(--muted);font-size:15px}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:14px;max-width:640px}
+.steps li{counter-increment:s;display:flex;gap:16px;align-items:flex-start;font-size:17px}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font:700 15px var(--head);display:grid;place-items:center}
+details{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px 20px;max-width:720px}
+details+details{margin-top:10px}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:8px;color:var(--muted);font-size:15px}
+footer{padding:36px 0 48px;border-top:1.5px solid var(--line);font-size:14px;color:var(--muted);text-align:center}
+
+/* checkout dialog */
+dialog{border:1.5px solid var(--ink);border-radius:20px;padding:0;width:min(460px,calc(100% - 28px));margin:auto;background:var(--card);color:var(--ink);box-shadow:8px 8px 0 var(--ink)}
+dialog::backdrop{background:rgba(16,24,40,.55)}
+.dlg{padding:26px}
+.dlg h3{font-family:var(--head);font-size:24px;letter-spacing:-.02em;margin-bottom:4px}
+.dlg .sub{color:var(--muted);font-size:15px;margin-bottom:18px}
+.x{position:absolute;right:14px;top:12px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--muted)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input{width:100%;font:16px var(--body);padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus{border-color:var(--cobalt);outline:none;box-shadow:0 0 0 3px rgba(36,66,245,.18)}
+.sum{display:flex;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1.5px dashed var(--line);font-weight:600}
+.sum b{font-family:var(--head);font-size:20px}
+.dlg .btn{width:100%;margin-top:18px;text-align:center}
+.err{margin-top:12px;color:var(--err);font-size:14px;font-weight:600}
+.pay{text-align:center}
+#qrBox{display:flex;justify-content:center;margin:14px 0}
+#qrBox img,#qrBox canvas{max-width:240px;width:100%;height:auto;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.state{display:inline-block;margin-top:6px;font-weight:600;font-size:14px;padding:5px 14px;border-radius:99px;background:#FFF3E0;color:var(--warn)}
+.state.ok{background:#E4F5EC;color:var(--ok)}
+.pay small{display:block;margin-top:12px;color:var(--muted)}
+.hidden{display:none!important}
+
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;gap:34px;padding-bottom:48px}
+  .shot{order:-1;max-width:420px;margin:0 auto;width:calc(100% - 14px)}
+  .feat{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">Gbox/E-Sign</a>
+    <a class="wa" id="waTop" href="#" target="_blank" rel="noopener">Tanya admin</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Aplikasi iPhone lengkap, tanpa App Store.</h1>
+        <p class="lead">Gbox dan E-Sign untuk install dan tanda tangan aplikasi di iPhone kamu. Bayar sekali, aktif setelah pembayaran terkonfirmasi.</p>
+        <div class="price-row">
+          <span class="price">Rp 70.000</span>
+          <span class="stock">Stok unlimited</span>
+        </div>
+        <button class="btn" id="buyBtn" type="button">Beli sekarang</button>
+        <p class="note">Pembayaran otomatis via QRIS. Data dikirim lewat kontak yang kamu isi.</p>
+      </div>
+      <div class="shot">
+        <div class="seal">Signed<br>& siap</div>
+        <img src="gbox.png" alt="Tampilan Gbox / E-Sign" width="600" height="600">
+      </div>
+    </div>
+
+    <section id="isi">
+      <h2>Yang kamu dapat</h2>
+      <div class="feat">
+        <div><h3>Gbox</h3><p>Pasang dan kelola aplikasi di iPhone tanpa lewat App Store.</p></div>
+        <div><h3>E-Sign</h3><p>Tanda tangani file IPA langsung dari perangkatmu.</p></div>
+        <div><h3>Bantuan pemasangan</h3><p>Admin membantu lewat WhatsApp kalau ada kendala saat install.</p></div>
+      </div>
+    </section>
+
+    <section id="cara">
+      <h2>Cara beli</h2>
+      <ol class="steps">
+        <li>Klik Beli sekarang, isi nama dan nomor WhatsApp atau email.</li>
+        <li>Scan QRIS yang muncul dengan aplikasi bank atau e-wallet.</li>
+        <li>Halaman ini otomatis berubah saat pembayaran masuk.</li>
+        <li>Simpan kode pesananmu dan kirim ke admin untuk menerima produk.</li>
+      </ol>
+    </section>
+
+    <section id="faq">
+      <h2>Pertanyaan umum</h2>
+      <details><summary>Apakah stoknya bisa habis?</summary><p>Tidak. Stok unlimited, kamu bisa beli kapan saja.</p></details>
+      <details><summary>Bayarnya bagaimana?</summary><p>Lewat QRIS: bisa dari m-banking, GoPay, OVO, DANA, ShopeePay, dan e-wallet lain yang mendukung QRIS.</p></details>
+      <details><summary>Produk dikirim ke mana?</summary><p>Ke WhatsApp atau email yang kamu isi saat checkout, setelah pembayaran terkonfirmasi.</p></details>
+      <details><summary>Pembayaran sudah masuk tapi halaman tidak berubah?</summary><p>Kirim kode pesanan ke admin lewat WhatsApp. Pesananmu akan dicek manual.</p></details>
+    </section>
+  </main>
+
+  <footer>© <span id="yr"></span> Gbox/E-Sign. Semua hak dilindungi.</footer>
+</div>
+
+<!-- Checkout -->
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <button class="x" id="closeBtn" type="button" aria-label="Tutup">×</button>
+
+  <div class="dlg" id="stepForm">
+    <h3 id="dlgTitle">Checkout</h3>
+    <p class="sub">Gbox / E-Sign, 1 paket</p>
+    <label for="fName">Nama</label>
+    <input id="fName" autocomplete="name" placeholder="Nama kamu" maxlength="60">
+    <label for="fContact">Nomor WhatsApp atau email</label>
+    <input id="fContact" autocomplete="tel" placeholder="08123456789" maxlength="80">
+    <div class="sum"><span>Total bayar</span><b>Rp 70.000</b></div>
+    <p class="err hidden" id="formErr" role="alert"></p>
+    <button class="btn" id="payBtn" type="button">Bayar dengan QRIS</button>
+  </div>
+
+  <div class="dlg pay hidden" id="stepPay">
+    <h3>Scan untuk membayar</h3>
+    <p class="sub">Total <b>Rp 70.000</b></p>
+    <div id="qrBox"></div>
+    <a class="btn hidden" id="payLink" href="#" target="_blank" rel="noopener">Buka halaman pembayaran</a>
+    <div><span class="state" id="state">Menunggu pembayaran…</span></div>
+    <small>Kode pesanan: <b id="orderId"></b></small>
+    <button class="btn ghost hidden" id="waBtn" type="button">Kirim kode ke admin</button>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ====== PENGATURAN ====== */
+const CONFIG = {
+  waNumber: "6281234567890",   // GANTI: nomor WhatsApp admin, format 62xxxxxxxxxx
+  pollMs: 4000,                // cek status tiap 4 detik
+  pollMaxMin: 15               // berhenti cek setelah 15 menit
+};
+/* ======================== */
+
+const $ = id => document.getElementById(id);
+const dlg = $("dlg");
+let pollTimer = null, order = null;
+
+$("yr").textContent = new Date().getFullYear();
+$("waTop").href = `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent("Halo, saya mau tanya soal Gbox/E-Sign.")}`;
+
+$("buyBtn").onclick = () => { resetDialog(); dlg.showModal(); $("fName").focus(); };
+$("closeBtn").onclick = () => { stopPoll(); dlg.close(); };
+dlg.addEventListener("click", e => { if (e.target === dlg) { stopPoll(); dlg.close(); } });
+dlg.addEventListener("cancel", stopPoll);
+
+function resetDialog() {
+  stopPoll(); order = null;
+  $("stepForm").classList.remove("hidden");
+  $("stepPay").classList.add("hidden");
+  $("formErr").classList.add("hidden");
+  $("payBtn").disabled = false;
+  $("payBtn").textContent = "Bayar dengan QRIS";
+}
+
+function showErr(msg) { const e = $("formErr"); e.textContent = msg; e.classList.remove("hidden"); }
+
+async function api(path, payload) {
+  const res = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.success) throw new Error(json.message || "Terjadi kesalahan. Coba lagi.");
+  return json;
+}
+
+/* Ambil nilai pertama yang ada dari beberapa kemungkinan nama field (respons Forcepay bisa bersarang). */
+function pick(obj, keys) {
+  const layers = [obj, obj && obj.data, obj && obj.data && obj.data.data, obj && obj.payment, obj && obj.result].filter(Boolean);
+  for (const layer of layers) for (const k of keys) {
+    if (layer[k] !== undefined && layer[k] !== null && layer[k] !== "") return layer[k];
+  }
+  return null;
+}
+
+$("payBtn").onclick = async () => {
+  const name = $("fName").value.trim(), contact = $("fContact").value.trim();
+  $("formErr").classList.add("hidden");
+  if (name.length < 2) return showErr("Isi nama minimal 2 karakter.");
+  if (contact.length < 5) return showErr("Isi nomor WhatsApp atau email yang valid.");
+
+  const btn = $("payBtn");
+  btn.disabled = true; btn.textContent = "Membuat pembayaran…";
+  try {
+    const r = await api("/api/create-payment", { name, contact });
+    order = {
+      id: r.order_id,
+      trx: pick(r.data, ["transaction_id", "trx_id", "id", "reference", "ref"]),
+      name, contact
+    };
+    renderPayment(r.data);
+    startPoll();
+  } catch (err) {
+    showErr(err.message);
+    btn.disabled = false; btn.textContent = "Bayar dengan QRIS";
+  }
+};
+
+function renderPayment(data) {
+  $("stepForm").classList.add("hidden");
+  $("stepPay").classList.remove("hidden");
+  $("orderId").textContent = order.id;
+
+  const box = $("qrBox"); box.innerHTML = "";
+  const qrImg = pick(data, ["qr_url", "qr_image", "qris_url", "qris_image", "qrImage", "qr_code_url"]);
+  const qrStr = pick(data, ["qr_string", "qris", "qr", "qr_code", "qrString"]);
+  const link  = pick(data, ["payment_url", "checkout_url", "pay_url", "url", "link"]);
+
+  if (qrImg && /^(https?:|data:image)/.test(qrImg)) {
+    const img = new Image(); img.src = qrImg; img.alt = "QRIS pembayaran"; box.appendChild(img);
+  } else if (qrStr && /^data:image/.test(qrStr)) {
+    const img = new Image(); img.src = qrStr; img.alt = "QRIS pembayaran"; box.appendChild(img);
+  } else if (qrStr && typeof QRCode !== "undefined") {
+    new QRCode(box, { text: String(qrStr), width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M });
+  }
+  if (link) { const a = $("payLink"); a.href = link; a.classList.remove("hidden"); }
+  if (!box.children.length && !link) {
+    box.innerHTML = '<p style="color:var(--muted)">Pembayaran dibuat. Hubungi admin dengan kode pesanan di bawah.</p>';
+  }
+  $("waBtn").classList.remove("hidden");
+}
+
+function isPaid(data) {
+  const s = String(pick(data, ["status", "payment_status", "transaction_status", "state"]) || "").toLowerCase();
+  return ["paid", "success", "settlement", "completed", "complete", "berhasil", "sukses", "done"].includes(s) || pick(data, ["paid", "is_paid"]) === true;
+}
+function isDead(data) {
+  const s = String(pick(data, ["status", "payment_status", "transaction_status", "state"]) || "").toLowerCase();
+  return ["expired", "failed", "cancel", "canceled", "cancelled", "gagal", "kedaluwarsa"].includes(s);
+}
+
+function startPoll() {
+  const started = Date.now();
+  stopPoll();
+  pollTimer = setInterval(async () => {
+    if (Date.now() - started > CONFIG.pollMaxMin * 60000) return stopPoll();
+    try {
+      const r = await api("/api/check-payment", { order_id: order.id, transaction_id: order.trx || "" });
+      const st = $("state");
+      if (isPaid(r.data)) {
+        stopPoll();
+        st.textContent = "Pembayaran berhasil ✓"; st.classList.add("ok");
+        $("qrBox").innerHTML = "";
+        $("payLink").classList.add("hidden");
+        $("waBtn").textContent = "Terima produk via WhatsApp";
+      } else if (isDead(r.data)) {
+        stopPoll();
+        st.textContent = "Pembayaran kedaluwarsa atau gagal";
+      }
+    } catch (_) { /* abaikan error sementara, coba lagi di siklus berikutnya */ }
+  }, CONFIG.pollMs);
+}
+function stopPoll() { if (pollTimer) clearInterval(pollTimer); pollTimer = null; }
+
+$("waBtn").onclick = () => {
+  if (!order) return;
+  const text = `Halo admin, saya sudah order Gbox/E-Sign.\nKode pesanan: ${order.id}\nNama: ${order.name}\nKontak: ${order.contact}`;
+  window.open(`https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+};
+</script>
+</body>
+</html>
