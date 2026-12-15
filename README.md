@@ -1,26 +1,25 @@
-# Zaxxy Store
+# Zaxxy Store — Vercel deployment
 
-Website katalog satu produk: GBOX / ESIGN iOS — Rp70.000.
+Versi ini menggunakan Vercel Serverless Functions. Tidak memakai `app.listen()` dan tidak menyimpan order di filesystem serverless.
 
-## Menjalankan secara lokal
-1. Install Node.js 18 atau lebih baru.
-2. Ekstrak ZIP, lalu buka terminal di folder proyek.
-3. Jalankan `npm install`.
-4. Salin `.env.example` menjadi `.env`.
-5. Isi `FORCEPAY_BASE`, `FORCEPAY_API_KEY`, `WEBSITE_URL`, dan `STORE_ORIGIN`.
-6. Jalankan `npm start`.
-7. Buka `http://localhost:3000`.
+## Deploy ke Vercel
+1. Upload/push seluruh isi folder ini ke GitHub.
+2. Import repository di Vercel.
+3. Framework Preset: Other.
+4. Root Directory: folder proyek (yang berisi `vercel.json`, `api/`, dan `public/`).
+5. Tambahkan Environment Variables:
+   - `FORCEPAY_BASE`: domain dasar API Forcepay yang benar dari dokumentasi/dashboard.
+   - `FORCEPAY_API_KEY`: API key baru. Jangan gunakan key yang sudah terpapar di chat.
+   - `WEBSITE_URL`: URL deployment, misalnya `https://nama-project.vercel.app`.
+   - `PRODUCT_PRICE`: `70000`.
+6. Daftarkan domain website yang sama di panel Forcepay jika diminta.
+7. Redeploy setelah mengisi Environment Variables.
 
-## Konfigurasi Forcepay yang wajib
-- `FORCEPAY_BASE`: domain API Forcepay Anda (panduan ZIP tidak menyebutkan domain dasar; jangan menebaknya).
-- `FORCEPAY_API_KEY`: simpan hanya di `.env` server, jangan pernah di HTML/JavaScript browser.
-- `WEBSITE_URL`: domain website yang sudah didaftarkan di menu API / IP Forcepay.
-- Daftarkan domain website di panel Forcepay; untuk website, panduan menyatakan IP VPS tidak perlu diisi.
-
-## Catatan penting sebelum live
-- Uji dulu dengan Sandbox, lalu pindah ke mode Real setelah pengujian berhasil.
-- Backend memverifikasi status melalui `/api/tools/check`; hanya `status=OK`, `paid=true`, bukan sandbox, dan nominal cocok yang diterima sebagai lunas.
-- Status `SIMULATED_PAID` tidak dianggap pembayaran nyata.
-- Proyek ini mencatat status pembayaran. Otomatisasi pengiriman/aktivasi sertifikat belum dibuat karena belum ada API atau prosedur aktivasi produk yang diberikan.
-- Untuk penggunaan produksi, gunakan HTTPS, database persisten (bukan file JSON), rate limiting, validasi tambahan, dan mekanisme pemenuhan pesanan idempoten.
-- Jika API key yang pernah dikirim di chat merupakan key aktif, rotasi/ganti key di panel Forcepay sebelum dipakai di website.
+## Catatan
+- File HTML ada di `public/index.html`.
+- API serverless ada di `api/checkout/`.
+- `FORCEPAY_BASE` sengaja tidak ditebak. Jika salah, invoice tidak akan dibuat.
+- Periksa Vercel > Project > Logs jika masih ada 500.
+- Status simulasi/sandbox tidak dianggap pembayaran nyata.
+- Sistem ini membuat invoice, mengecek, dan membatalkan invoice. Otomatisasi aktivasi/pengiriman produk belum disambungkan karena belum ada endpoint aktivasi yang diberikan.
+- Untuk pembayaran live, uji alur lengkap dengan nominal kecil dan HTTPS terlebih dahulu.
